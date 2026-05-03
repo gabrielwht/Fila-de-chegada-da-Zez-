@@ -20,7 +20,7 @@ matplotlib.rcParams['axes.spines.right'] = False
 # ─── Parâmetros ───────────────────────────────────────────────────────────────
 LAMBDA   = 1.0   # taxa de chegada (chegadas/min)
 MU       = 2.0   # taxa de atendimento (atend./min)
-N        = 1000  # clientes por replicação
+N        = 10000  # clientes por replicação
 REPS     = 5     # número de replicações
 WQ_TEOR  = LAMBDA / (MU * (MU - LAMBDA))   # = 0.5 min
 RHO_TEOR = LAMBDA / MU                     # = 0.5
@@ -238,6 +238,7 @@ ax_tbl.set_title("Tabela de Resultados Detalhados por Replicação",
                   fontsize=10, fontweight="bold", color="#1E293B",
                   pad=8, loc="left", x=0.0)
 
-plt.savefig("/mnt/user-data/outputs/simulacao_mm1.png",
-            dpi=150, bbox_inches="tight", facecolor="#F8F9FA")
-print("Gráfico salvo com sucesso!")
+import os
+output_path = os.path.join(os.getcwd(), "simulacao_mm1.png")
+plt.savefig(output_path, dpi=150, bbox_inches="tight", facecolor="#F8F9FA")
+print(f"Gráfico salvo em: {output_path}")
